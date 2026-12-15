@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="color-scheme" content="light dark"><meta name="theme-color" content="#064e3b">
+<script>try{var _t=localStorage.getItem("ter:theme");if(_t==="dark"||_t==="light")document.documentElement.dataset.theme=_t}catch(e){}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#064e3b">
+<title>TEST EXAMINATION RESULT</title>
+<meta name="claude:search" content="Test Examination Result is a school marksheet tool. A student enters name, roll, section and marks in seven subjects; it computes the total out of 700 (630 written plus 70 internal), percentage and grade, ranks subjects, shows charts and written performance advice, and produces a downloadable PNG or PDF result card. Deep emerald green and warm cream with gold and terracotta accents, with dark mode and confetti. Versions 2.0 and 3.0 add an optional examination name, a next-grade target, a copy-summary button, pie charts, a seven-sided radar overview, and comparison of marks with up to four classmates. Version 3.4 adds saved result history, editing, CSV export, a custom school logo, keyboard accessibility and offline support. Version 3.3 adds tabs for entering marks, result, charts, insights, compare and help, plus animated line and race graphs. Version 5.0 polishes the interface and adds a smooth animated dark and light theme switch.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap">
+<style>
+:root{--bg:#f6efde;--card:#fff;--ink:#12261c;--mut:#6b7a63;--pri:#047857;--pri2:#064e3b;--soft:#efe5cc;--line:#e0d3b0;--ok:#16a34a;--bad:#dc2626;--warn:#d97706;--sh:0 8px 30px rgba(4,120,87,.12);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#07140f;--card:#0e2119;--ink:#f3ecd8;--mut:#a6b79f;--pri:#5fd3a0;--pri2:#e8c872;--soft:#153126;--line:#27473a;--sh:0 8px 30px rgba(0,0,0,.4);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#07140f;--card:#0e2119;--ink:#f3ecd8;--mut:#a6b79f;--pri:#5fd3a0;--pri2:#e8c872;--soft:#153126;--line:#27473a;--sh:0 8px 30px rgba(0,0,0,.4);color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;transition:background .3s,color .3s}
+header{background:linear-gradient(120deg,#064e3b,#047857);color:#fff;padding:18px 20px}
+.hw{max-width:1100px;margin:auto;display:flex;align-items:center;gap:14px}
+.logo{width:48px;height:48px;border-radius:50%;background:#fff;color:#064e3b;display:grid;place-items:center;font:800 14px Playfair Display,serif;flex:none}
+header h1{margin:0;font:800 clamp(18px,4vw,28px) Playfair Display,Georgia,serif;letter-spacing:.06em}
+header p{margin:0;font-size:12px;opacity:.85}
+#tg{margin-left:auto;background:rgba(255,255,255,.18);border:0;color:#fff;border-radius:999px;padding:9px 14px;cursor:pointer;font:600 13px Inter}
+main{max-width:1100px;margin:auto;padding:20px 16px 60px}
+.vb{background:#fff;color:#064e3b;border-radius:99px;padding:1px 9px;font-weight:700;font-size:11px;margin-left:4px}
+.cv svg{display:block;width:100%;max-width:400px;margin:0 auto;height:auto;animation:up .6s both}
+.lgd{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;font-size:12px;margin-top:6px}.lgd i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+.ct{border-collapse:collapse;width:100%;font-size:13px;min-width:320px}.ct th,.ct td{padding:7px 8px;text-align:center;border-bottom:1px solid var(--line)}.ct th:first-child,.ct td:first-child{text-align:left}.ct .top{background:rgba(22,163,74,.16);font-weight:700;color:var(--ok)}.ct .tt td{font-weight:700;border-top:2px solid var(--pri)}
+.cap{font-size:12px;color:var(--mut);text-align:center;margin:6px 0 0}.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.chips .b{padding:6px 12px;font-size:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--sh);margin-bottom:20px;animation:up .5s both}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+h2{margin:0 0 14px;font-size:18px;color:var(--pri2)}
+.g{display:grid;gap:14px}.g3{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+label{font-size:13px;font-weight:600;color:var(--mut);display:block;margin-bottom:5px}
+input{width:100%;padding:11px 13px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px Inter;outline:0;transition:.2s}
+input:focus{border-color:var(--pri);box-shadow:0 0 0 3px rgba(4,120,87,.18)}
+input.err{border-color:var(--bad)}.em{color:var(--bad);font-size:12px;min-height:16px;margin-top:3px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+button.b{border:0;border-radius:12px;padding:12px 20px;font:600 14px Inter;cursor:pointer;background:var(--soft);color:var(--pri2);transition:.2s}
+button.b:hover{transform:translateY(-2px)}button.p{background:linear-gradient(120deg,#064e3b,#047857);color:#fff}
+.note{background:var(--soft);border-radius:12px;padding:10px 14px;font-size:13px;color:var(--pri2);font-weight:600;margin-bottom:16px}
+#res{display:none}
+.hero{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.ring{position:relative;width:160px;height:160px;flex:none}.ring svg{transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font:800 30px Inter;color:var(--pri2)}.ring small{display:block;font:500 11px Inter;color:var(--mut)}
+.pill{display:inline-block;padding:4px 12px;border-radius:999px;font-weight:700;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;flex:1;min-width:240px}
+.st{background:var(--soft);border-radius:12px;padding:10px 14px}.st span{font-size:12px;color:var(--mut)}.st div{font-weight:700;font-size:18px}
+.bar{margin:10px 0}.bar .t{display:flex;justify-content:space-between;font-size:13px;font-weight:600}
+.bar .tr{height:10px;background:var(--soft);border-radius:99px;overflow:hidden;margin-top:4px}.bar .f{height:100%;width:0;border-radius:99px;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.rk{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;background:var(--soft);margin-bottom:8px;font-size:14px}
+.rk i{font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--pri);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}.rk span{margin-left:auto;font-weight:700}
+.an p{margin:0 0 10px}.an h3{margin:14px 0 6px;font-size:15px;color:var(--pri)}.an ul{margin:0;padding-left:20px}
+.chart{overflow-x:auto}.chart svg{min-width:420px;width:100%;height:auto}
+#prev{width:100%;border-radius:10px;border:1px solid var(--line);margin-top:14px}
+#cf{position:fixed;inset:0;pointer-events:none;z-index:50}
+.ft{text-align:center;color:var(--mut);font-size:12px;padding:10px}
+/* ===== v3.1 visual refresh ===== */
+body{-webkit-font-smoothing:antialiased;background-image:radial-gradient(900px 420px at 8% -6%,rgba(4,120,87,.2),transparent 60%),radial-gradient(760px 400px at 100% 0,rgba(201,151,28,.18),transparent 60%),radial-gradient(600px 400px at 50% 100%,rgba(194,98,61,.1),transparent 60%);background-attachment:fixed}
+header{position:relative;overflow:hidden;background:linear-gradient(115deg,#022c22,#047857 62%,#c9971c);box-shadow:0 10px 30px -10px rgba(6,78,59,.55);padding:16px 20px}
+header::after{content:"";position:absolute;right:-70px;top:-90px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.25),transparent 65%)}
+header::before{content:"";position:absolute;left:38%;bottom:-120px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.12),transparent 65%)}
+.hw{position:relative;z-index:1}
+.logo{box-shadow:0 0 0 4px rgba(255,255,255,.28),0 8px 18px rgba(0,0,0,.25)}
+header h1{text-shadow:0 2px 10px rgba(0,0,0,.25)}
+#tg{backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.35);transition:.2s}#tg:hover{background:rgba(255,255,255,.3)}
+.vb{background:linear-gradient(120deg,#fde68a,#fbbf24);color:#451a03}
+.hero-b{max-width:1100px;margin:26px auto 0;padding:0 16px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.hero-b h2{margin:0;font:800 clamp(24px,5vw,36px) Playfair Display,Georgia,serif;color:var(--ink);line-height:1.15}
+.hero-b p{margin:8px 0 0;color:var(--mut);font-size:14px;max-width:520px}
+.chips2{display:flex;gap:8px;flex-wrap:wrap}.chips2 span{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:7px 14px;font-size:12.5px;font-weight:600;box-shadow:0 6px 16px -8px rgba(4,120,87,.4)}
+main{padding-top:18px}
+.card{position:relative;overflow:hidden;border-radius:22px;padding:24px;box-shadow:0 18px 44px -18px rgba(4,120,87,.28);transition:box-shadow .3s}
+.card:hover{box-shadow:0 24px 54px -16px rgba(4,120,87,.38)}
+.card::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,#047857,#c9971c,#c2623d)}
+.card h2{display:flex;align-items:center;gap:10px;font:700 18px Inter,sans-serif;color:var(--ink);letter-spacing:-.01em}
+.card h2::before{content:"";width:6px;height:22px;border-radius:4px;background:linear-gradient(#047857,#c9971c);flex:none}
+label{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+input{background:var(--card);border-radius:14px;padding:13px 15px;box-shadow:0 1px 2px rgba(6,78,59,.06)}
+input:focus{box-shadow:0 0 0 4px rgba(4,120,87,.18)}
+#mk>div,#cm>div{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.note{background:linear-gradient(120deg,rgba(4,120,87,.12),rgba(201,151,28,.12));border:1px dashed rgba(4,120,87,.4);border-radius:14px}
+button.b{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:13px 22px;box-shadow:0 4px 12px -6px rgba(6,78,59,.25)}
+button.b:hover{transform:translateY(-2px);box-shadow:0 10px 20px -8px rgba(6,78,59,.35)}
+button.p{border:0;color:#fff;background:linear-gradient(120deg,#022c22,#047857 55%,#c9971c);box-shadow:0 12px 26px -10px rgba(4,120,87,.8)}
+button.p:hover{filter:brightness(1.1)}
+#go{font-size:16px;padding:14px 32px}
+.ring{filter:drop-shadow(0 10px 18px rgba(4,120,87,.25))}.ring b{font-size:32px}
+.st{background:linear-gradient(135deg,var(--soft),transparent);border:1px solid var(--line);border-radius:14px}
+.st span{text-transform:uppercase;letter-spacing:.06em;font-size:10.5px;font-weight:600}
+.pill{font-size:14px;padding:6px 16px;border:1px solid currentColor}
+.bar .tr{height:12px}.bar .t{font-size:13.5px}
+.rk{background:var(--card);border:1px solid var(--line);border-radius:14px;transition:.2s}.rk:hover{transform:translateX(4px)}
+#rank .rk:nth-child(1) i{background:linear-gradient(135deg,#f59e0b,#fde68a);color:#451a03}
+#rank .rk:nth-child(2) i{background:linear-gradient(135deg,#94a3b8,#e2e8f0);color:#1e293b}
+#rank .rk:nth-child(3) i{background:linear-gradient(135deg,#b45309,#f59e0b)}
+.ct th{background:var(--soft);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em}
+.an h3{display:inline-block;background:var(--soft);padding:3px 12px;border-radius:99px;margin-top:18px}
+#prev{border-radius:16px;box-shadow:0 24px 50px -22px rgba(6,78,59,.6)}
+.ft{padding:20px}
+@media(max-width:560px){.card{padding:18px;border-radius:18px}.hero-b{margin-top:20px}header h1{letter-spacing:.03em}}
+/* ===== v3.2 emerald, cream & gold ===== */
+:root{--card:#fffaf0}
+::selection{background:#d4a017;color:#2b2000}
+body{animation:fi .7s ease both}@keyframes fi{from{opacity:0}}
+header{background:linear-gradient(115deg,#022c22,#064e3b 55%,#047857);border-bottom:3px solid #d4a017}
+header::after{animation:fl 10s ease-in-out infinite alternate;background:radial-gradient(circle,rgba(212,160,23,.35),transparent 65%)}
+header::before{background:radial-gradient(circle,rgba(255,250,240,.12),transparent 65%)}
+@keyframes fl{to{transform:translate(-50px,34px) scale(1.18)}}
+#sp{position:fixed;top:0;left:0;height:3px;width:0;z-index:60;background:linear-gradient(90deg,#d4a017,#c2623d);transition:width .12s}
+.card{animation:none}
+.card.rv{opacity:0;transform:translateY(26px) scale(.985);transition:opacity .75s cubic-bezier(.22,1,.36,1),transform .75s cubic-bezier(.22,1,.36,1),box-shadow .3s,background-color .45s,border-color .45s}
+.card.rv.in{opacity:1;transform:none}
+.card::before{background:linear-gradient(90deg,#064e3b,#047857,#d4a017)}
+.card h2::before{background:linear-gradient(#047857,#d4a017)}
+.hero-b h2{display:inline;background-image:linear-gradient(transparent 80%,rgba(212,160,23,.5) 80%);background-repeat:no-repeat;background-size:0 100%;animation:ul 1.2s .5s ease forwards}
+@keyframes ul{to{background-size:100% 100%}}
+.chips2 span{transition:.25s}.chips2 span:hover{transform:translateY(-3px);border-color:#d4a017}
+.note{border:1px dashed rgba(212,160,23,.7)}
+button.b{position:relative;overflow:hidden}
+button.b:hover{border-color:#c2623d;color:#c2623d}button.b:active,button.p:active{transform:scale(.97)}
+button.p{background:linear-gradient(110deg,#064e3b 0%,#047857 42%,#d4a017 50%,#047857 58%,#064e3b 100%);background-size:260% 100%;animation:shine 5s linear infinite;color:#fff}
+button.p:hover{color:#fff}
+@keyframes shine{to{background-position:-260% 0}}
+.rp{position:absolute;border-radius:50%;background:rgba(212,160,23,.4);transform:scale(0);animation:rip .65s ease-out;pointer-events:none}
+@keyframes rip{to{transform:scale(2.4);opacity:0}}
+#mk>div,#cm>div{transition:.25s}
+#mk>div:focus-within,#cm>div:focus-within{border-color:var(--pri);transform:translateY(-3px);box-shadow:0 12px 24px -14px rgba(4,120,87,.65)}
+input:focus{border-color:var(--pri);box-shadow:0 0 0 4px rgba(212,160,23,.3)}
+.vb{background:linear-gradient(120deg,#f6d77a,#d4a017);color:#3b2a05}
+.seal{display:inline-flex;align-items:center;padding:8px 18px;border-radius:999px;font-weight:800;font-size:14px;letter-spacing:.04em;color:#3b2a05;background:linear-gradient(135deg,#f6d77a,#d4a017 55%,#b8860b);box-shadow:0 8px 20px -8px rgba(184,134,11,.9),inset 0 1px 0 rgba(255,255,255,.6);animation:pop .8s cubic-bezier(.34,1.56,.64,1) .5s both}
+@keyframes pop{from{opacity:0;transform:scale(.4) rotate(-14deg)}to{opacity:1;transform:none}}
+#rank .rk{animation:sl .55s cubic-bezier(.22,1,.36,1) backwards}
+#rank .rk:nth-child(2){animation-delay:.07s}#rank .rk:nth-child(3){animation-delay:.14s}#rank .rk:nth-child(4){animation-delay:.21s}#rank .rk:nth-child(5){animation-delay:.28s}#rank .rk:nth-child(6){animation-delay:.35s}#rank .rk:nth-child(7){animation-delay:.42s}
+@keyframes sl{from{opacity:0;transform:translateX(-16px)}}
+#rank .rk:nth-child(1) i{background:linear-gradient(135deg,#d4a017,#f6d77a);color:#3b2a05}
+.ring{filter:drop-shadow(0 10px 18px rgba(4,120,87,.3))}
+#prev{box-shadow:0 24px 50px -22px rgba(6,78,59,.65)}
+@media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}.card.rv{opacity:1;transform:none}}
+/* ===== v3.3 tabs & animated graphs ===== */
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:6px;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 14px 32px -18px rgba(6,78,59,.5);margin-bottom:20px;scrollbar-width:none;position:sticky;top:8px;z-index:30}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:1 0 auto;border:0;background:transparent;color:var(--mut);font:600 13.5px Inter,sans-serif;padding:11px 16px;border-radius:13px;cursor:pointer;white-space:nowrap;transition:.25s}
+.tab:hover{color:var(--ink);background:var(--soft)}
+.tab.on{background:linear-gradient(120deg,#064e3b,#047857);color:#fff;box-shadow:0 8px 18px -8px rgba(4,120,87,.85)}
+.tab.lk{opacity:.55}.tab.lk::after{content:"🔒";font-size:10px;margin-left:5px}
+.tp{display:none}.tp.on{display:block;animation:tpin .5s cubic-bezier(.22,1,.36,1) backwards}
+@keyframes tpin{from{opacity:0;transform:translateY(12px)}}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:#064e3b;color:#fff;padding:10px 18px;border-radius:99px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:.35s;z-index:70;border:1px solid #d4a017}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.lc svg{width:100%;height:auto;display:block}
+.lc-line{stroke-dasharray:1;stroke-dashoffset:1}
+.go .lc-line{stroke-dashoffset:0;transition:stroke-dashoffset 2.4s cubic-bezier(.45,.05,.25,1)}
+.lc-area{opacity:0}.go .lc-area{opacity:1;transition:opacity 1.4s 1.3s}
+.lc-pt{transform-box:fill-box;transform-origin:center;transform:scale(0)}
+.go .lc-pt{transform:scale(1);transition:transform .55s cubic-bezier(.34,1.56,.64,1);transition-delay:calc(var(--i)*.33s)}
+.lc-v{opacity:0}.go .lc-v{opacity:1;transition:opacity .4s;transition-delay:calc(var(--i)*.33s + .25s)}
+.rr{display:grid;grid-template-columns:minmax(90px,130px) 1fr 44px;gap:10px;align-items:center;margin:9px 0;font-size:13px;font-weight:600}
+.rt2{height:14px;background:var(--soft);border-radius:99px;overflow:hidden}
+.rf2{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--c),var(--c2))}
+.go .rf2{width:var(--w);transition:width 1.5s cubic-bezier(.22,1,.36,1);transition-delay:calc(var(--i)*.13s)}
+.rr b{text-align:right;font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:10px;background:var(--soft);transition:.25s}
+details[open]{background:var(--card);box-shadow:0 10px 24px -16px rgba(6,78,59,.5)}
+summary{cursor:pointer;font-weight:600;list-style:none}summary::-webkit-details-marker{display:none}
+summary::after{content:"＋";float:right;color:#d4a017;font-weight:800}details[open] summary::after{content:"－"}
+details p{margin:10px 0 0;color:var(--mut);font-size:14px}
+.hl{margin:0;padding-left:20px}.hl li{margin:8px 0}
+@media(max-width:560px){.tab{padding:10px 13px;font-size:13px}.rr{grid-template-columns:84px 1fr 40px}}
+/* ===== v3.4 ===== */
+.skip{position:absolute;left:-999px;top:8px;background:#064e3b;color:#fff;padding:10px 16px;border-radius:10px;z-index:100;font-weight:600}.skip:focus{left:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid #d4a017;outline-offset:2px;border-radius:8px}
+.tp:focus,main:focus{outline:none}
+button,.tab,input,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+input{font-size:16px}input[type=file]{padding:10px;font-size:14px}
+.chart{-webkit-overflow-scrolling:touch}
+.hi{display:grid;grid-template-columns:1fr auto;gap:10px 16px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--soft);margin-bottom:10px;transition:.25s}
+.hi:hover,.hi:focus-within{border-color:#d4a017;box-shadow:0 12px 24px -16px rgba(6,78,59,.5)}
+.hb b{display:block;font-size:15px}.hb span,.hs span{font-size:12px;color:var(--mut)}
+.hs{text-align:right}.hs b{display:block;font-size:18px;color:var(--pri2)}
+.ha{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}.ha .b{padding:9px 14px;font-size:12.5px;min-height:40px}
+.gp{display:inline-block;padding:1px 9px;border-radius:99px;font-weight:700;font-size:12px;font-style:normal;background:rgba(212,160,23,.28);color:var(--ink)}
+.lp{width:84px;height:84px;border-radius:50%;border:3px solid #d4a017;overflow:hidden;display:grid;place-items:center;background:var(--soft);font:800 20px Playfair Display,Georgia,serif;color:var(--pri2);flex:none}
+.lp img,.logo img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.mdl{position:fixed;inset:0;background:rgba(2,44,34,.6);backdrop-filter:blur(4px);display:grid;place-items:center;z-index:90;padding:16px}.mdl[hidden]{display:none}
+.mb{background:var(--card);border-radius:20px;padding:24px;max-width:420px;width:100%;border-top:4px solid #d4a017;box-shadow:0 30px 60px -20px rgba(0,0,0,.5);animation:mi .3s cubic-bezier(.22,1,.36,1)}
+.mb h3{margin:0 0 8px;font-size:18px}.mb p{margin:0 0 6px;color:var(--mut);font-size:14px}
+@keyframes mi{from{opacity:0;transform:scale(.94) translateY(10px)}}
+/* v3.4 Android fixes */
+.ring b,#cf,.mdl{top:0;left:0;right:0;bottom:0}
+.chart svg{min-width:0}.chart svg text{font-size:13px}
+.cv svg text{font-size:12px}.lc svg{max-width:560px;margin:0 auto}.lc svg text{font-size:12px}.lc .lc-v{font-size:13px;font-weight:700}
+html{-webkit-text-size-adjust:100%}button,.tab,summary{touch-action:manipulation}
+/* ===== v5.0 polish & smooth theme ===== */
+html{scrollbar-width:thin;scrollbar-color:#047857 transparent}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:#047857;border-radius:99px;border:2px solid transparent;background-clip:padding-box}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-old(root){z-index:1}::view-transition-new(root){z-index:2}
+html.tx *,html.tx *::before,html.tx *::after{transition:background-color .6s ease,color .6s ease,border-color .6s ease,fill .6s ease,stroke .6s ease,box-shadow .6s ease!important}
+body{background-image:radial-gradient(900px 420px at 8% -6%,rgba(4,120,87,.18),transparent 60%),radial-gradient(760px 400px at 100% 0,rgba(201,151,28,.16),transparent 60%),radial-gradient(rgba(6,78,59,.07) 1px,transparent 1.5px);background-size:auto,auto,22px 22px}
+@media(max-width:767px){body{background-attachment:scroll}}
+header{padding:14px 20px}
+header h1{font-size:clamp(16px,4.4vw,26px);letter-spacing:.05em;line-height:1.15}
+header p{margin-top:3px}
+#tg{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;font-weight:700}
+#ti{display:inline-block;font-size:17px;line-height:1}#ti.spin{animation:tspin .7s cubic-bezier(.34,1.56,.64,1)}
+@keyframes tspin{from{transform:rotate(-200deg) scale(.3);opacity:0}}
+@media(max-width:560px){#tg{width:44px;padding:0;justify-content:center;border-radius:50%}#tg .tl{display:none}.hw{gap:12px}.logo{width:44px;height:44px}}
+.hero-b h2{letter-spacing:-.01em}
+.tabs{padding:5px;gap:4px}
+.tab{letter-spacing:.01em;font-weight:600}
+.card{border-radius:24px;background:linear-gradient(180deg,var(--card),var(--card))}
+:root[data-theme="dark"] .card,:root:not([data-theme="light"]) .card{}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .card{background:linear-gradient(180deg,#112a20,#0e2119)}}
+:root[data-theme="dark"] .card{background:linear-gradient(180deg,#112a20,#0e2119)}
+.card h2{letter-spacing:-.015em}
+label{font-weight:700}
+input{transition:border-color .2s,box-shadow .2s,background-color .4s}
+input::placeholder{color:var(--mut);opacity:.55}
+input[type=number]{-moz-appearance:textfield;appearance:textfield}input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.st{min-width:0}.st span{display:block;line-height:1.25;overflow-wrap:anywhere}.st div{overflow-wrap:anywhere;line-height:1.25;margin-top:2px}
+.ring b small{letter-spacing:.08em;text-transform:uppercase;font-size:10px}
+button.b:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.ft{margin-top:10px;border-top:1px solid var(--line);font-size:12px}
+.ft::before{content:"";display:block;width:56px;height:3px;border-radius:3px;margin:0 auto 12px;background:linear-gradient(90deg,#064e3b,#d4a017)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a><div id="live" class="sr" aria-live="polite"></div><canvas id="cf"></canvas><div id="sp"></div><div id="toast" role="status"></div>
+<header><div class="hw"><div class="logo" id="hl">SM</div><div><h1>TEST EXAMINATION RESULT</h1><p>Instant marksheet, analysis and result card <span class="vb">v5.0</span></p></div><button id="tg" aria-label="Switch between dark and light theme" aria-pressed="false"><span id="ti" aria-hidden="true">🌙</span><span class="tl">Theme</span></button></div></header>
+<div class="hero-b"><div><h2>Your results, beautifully analysed</h2><p>Enter marks for 7 subjects and get a polished marksheet, smart charts, rankings and personal advice in seconds.</p></div><div class="chips2"><span>📊 Charts</span><span>🏅 Ranking</span><span>🤖 Insights</span><span>🖼 PNG &amp; PDF</span></div></div>
+<main id="main" tabindex="-1">
+<nav class="tabs" id="tabs" role="tablist" aria-label="Sections">
+<button class="tab on" data-t="in" role="tab">✏️ Enter marks</button>
+<button class="tab" data-t="res" role="tab">📄 Result</button>
+<button class="tab" data-t="ch" role="tab">📊 Charts</button>
+<button class="tab" data-t="ins" role="tab">💡 Insights</button>
+<button class="tab" data-t="cmp" role="tab">👥 Compare</button>
+<button class="tab" data-t="hist" role="tab">🕘 History</button>
+<button class="tab" data-t="set" role="tab">⚙️ Settings</button>
+<button class="tab" data-t="help" role="tab">❓ Help &amp; About</button></nav>
+<div class="tp on" data-t="in">
+<section class="card" id="fm">
+<div class="note" id="eb" hidden></div>
+<h2>Student details &amp; marks</h2>
+<div class="note">Total Marks: 700 (630 Written + 70 Internal) · Each subject carries 90 marks</div>
+<div class="g g3">
+<div><label for="nm">Student name</label><input id="nm" placeholder="e.g. Arunavo Das" autocomplete="off"><div class="em" id="e_nm"></div></div>
+<div><label for="rl">Roll number</label><input id="rl" placeholder="e.g. 12" autocomplete="off"><div class="em" id="e_rl"></div></div>
+<div><label for="sc">Section</label><input id="sc" placeholder="e.g. A" autocomplete="off"><div class="em" id="e_sc"></div></div>
+<div><label for="ex">Examination name (optional)</label><input id="ex" placeholder="Test Examination" maxlength="28" autocomplete="off"><div class="em"></div></div>
+</div>
+<h2 style="margin-top:18px">Marks (0–90)</h2>
+<div class="g g3" id="mk"></div>
+<div class="btns"><button class="b p" id="go">Generate Result</button><button class="b" id="sm">Fill sample data</button><button class="b" id="rs0">Reset</button></div>
+</section>
+</div>
+
+<div id="res">
+<div class="tp" data-t="res">
+<section class="card"><h2>Overall performance</h2>
+<div class="hero"><div class="ring"><svg width="160" height="160"><circle cx="80" cy="80" r="68" fill="none" stroke="var(--soft)" stroke-width="14"/><circle id="rc" cx="80" cy="80" r="68" fill="none" stroke="var(--pri)" stroke-width="14" stroke-linecap="round" stroke-dasharray="427.3" stroke-dashoffset="427.3" style="transition:stroke-dashoffset 1.2s ease"/></svg><b><div><span id="pc">0%</span><small>overall</small></div></b></div>
+<div class="stats" id="stt"></div></div>
+<div style="margin-top:14px;display:flex;align-items:center;gap:14px;flex-wrap:wrap"><span class="pill" id="lvl"></span><span class="seal" id="seal"></span></div></section>
+
+<section class="card"><h2>Report card</h2>
+<div class="btns" style="margin-top:0"><button class="b p" id="dp">⬇ Download PNG</button><button class="b p" id="df">⬇ Download PDF (print-ready)</button><button class="b" id="em">✏️ Edit marks</button><button class="b" id="cp">📋 Copy summary</button><button class="b" id="rs1">Reset &amp; new result</button></div>
+<div class="em" id="dm" style="color:var(--mut);margin-top:8px"></div>
+<img id="prev" alt="Generated result card">
+</section>
+</div>
+
+<div class="tp" data-t="ch">
+<section class="card"><h2>🎬 Animated marks graph</h2>
+<div id="anim"><div class="btns" style="margin:0 0 12px"><button class="b" id="rplay">↻ Replay animation</button></div>
+<div class="lc" id="lcw"></div><div id="race" style="margin-top:18px"></div></div></section>
+<div class="g g2">
+<section class="card"><h2>Subject-wise progress</h2><div id="bars"></div></section>
+<section class="card"><h2>Subject ranking</h2><div id="rank"></div></section>
+</div>
+<section class="card"><h2>Performance chart</h2><div class="chart" id="ch"></div></section>
+<div class="g g2"><section class="card"><h2>🥧 Share of written marks</h2><div class="cv" id="pie"></div></section><section class="card"><h2>🥧 Where your 700 goes</h2><div class="cv" id="pie2"></div></section></div>
+<section class="card"><h2>⬡ Seven-subject overview</h2><div class="cv" id="rad"></div></section>
+</div>
+<div class="tp" data-t="cmp">
+<section class="card"><h2>👥 Compare with others</h2>
+<p style="margin:0 0 12px;font-size:13px;color:var(--mut)">Add a friend’s or classmate’s marks (up to 4 people) to compare subject by subject. Nothing is saved or uploaded.</p>
+<div class="g g3"><div><label for="cn">Name</label><input id="cn" placeholder="Classmate’s name" maxlength="20" autocomplete="off"></div></div>
+<div class="g g3" id="cm" style="margin-top:12px"></div>
+<div class="em" id="ce"></div>
+<div class="btns" style="margin-top:8px"><button class="b p" id="pa">＋ Add to comparison</button><button class="b" id="pclr">Clear all</button></div>
+<div id="cmp" style="margin-top:16px"></div></section>
+</div>
+<div class="tp" data-t="ins">
+<section class="card"><h2>🎯 Next grade target</h2><div id="tgt"></div></section>
+
+<section class="card an"><h2>🤖 Performance analysis</h2><div id="an"></div></section>
+</div>
+</div>
+
+<div class="tp" data-t="help">
+<section class="card"><h2>❓ How to use</h2><ol class="hl"><li><b>Enter marks:</b> type the student’s name, roll, section and marks (0–90) for all 7 subjects, then press <b>Generate Result</b>.</li><li><b>Result:</b> see the overall score, grade and the printable report card. Download it as a PNG or PDF.</li><li><b>Charts:</b> watch the animated graph, then explore progress bars, rankings, pie charts and the seven-sided overview.</li><li><b>Insights:</b> read your next-grade target and personalised advice.</li><li><b>Compare:</b> add up to 4 classmates’ marks to compare side by side.</li></ol></section>
+<div class="g g2">
+<section class="card"><h2>🧮 How marks are calculated</h2><ul class="hl"><li>Each of the 7 subjects is out of <b>90</b>, giving <b>630</b> written marks.</li><li>A fixed <b>70 internal</b> marks are added, so the total is <b>700</b>.</li><li>Percentage = total ÷ 7.</li><li>Pass: at least <b>30/90</b> in every subject.</li><li>Equal marks share the same rank.</li></ul></section>
+<section class="card"><h2>🏅 Grade scale</h2><div class="chart"><table class="ct"><tr><th>Grade</th><th>Percentage</th><th>Remark</th></tr><tr><td>A+</td><td>90 and above</td><td>Outstanding</td></tr><tr><td>A</td><td>80–89</td><td>Excellent</td></tr><tr><td>B+</td><td>70–79</td><td>Very Good</td></tr><tr><td>B</td><td>60–69</td><td>Good</td></tr><tr><td>C</td><td>50–59</td><td>Satisfactory</td></tr><tr><td>D</td><td>40–49</td><td>Needs Improvement</td></tr><tr><td>E</td><td>Below 40</td><td>Poor</td></tr></table></div></section>
+</div>
+<section class="card"><h2>💬 Frequently asked questions</h2>
+<details><summary>Is my data stored anywhere?</summary><p>No. Everything is calculated inside your browser. Nothing is uploaded or saved.</p></details>
+<details><summary>Why are some tabs locked?</summary><p>Result, Charts, Insights and Compare need a result first. Fill in the marks and press Generate Result.</p></details>
+<details><summary>How do I download my result card?</summary><p>Open the Result tab and use Download PNG or Download PDF. If a download is blocked, press and hold the card image to save it.</p></details>
+<details><summary>Can the internal marks be changed?</summary><p>No. Internal marks are fixed at 70 and added to the written total.</p></details>
+<details><summary>Where is my history saved?</summary><p>Every result you generate is saved automatically in this browser on this device only. Use Export all as CSV in the History tab to keep a copy.</p></details>
+<details><summary>How do I edit marks without starting over?</summary><p>Tap Edit marks on the Result tab, or Edit marks next to a saved result in History. Change the marks and press Update Result.</p></details>
+<details><summary>Does it work offline?</summary><p>Calculations always run on your device. For full offline use, host index.html together with sw.js. After one online visit the app then opens without internet. The preview inside Claude can’t install it.</p></details>
+<details><summary>Keyboard shortcuts</summary><p>Tab and Shift+Tab move between controls. On the tab bar use the arrow keys, Home and End, then Enter. Alt+1 to Alt+8 jump to a tab. Ctrl or Cmd+Enter generates the result. Esc closes a dialog.</p></details>
+<details><summary>How does comparison work?</summary><p>You type in a classmate’s marks yourself. It is only a side-by-side view on your device.</p></details>
+</section>
+<section class="card"><h2>ℹ️ About</h2><p style="margin:0 0 10px">Test Examination Result is a free marksheet and analysis tool for schools. It turns 7 subject marks into a full report with charts, rankings and advice.</p><ul class="hl"><li><b>Version 5.0:</b> refined interface, smooth animated theme switching and bug fixes.</li><li><b>3.4:</b> saved history, editing, CSV export, school logo, accessibility and offline support.</li><li><b>3.3:</b> tabs, Help &amp; About and animated graphs.</li><li><b>3.2:</b> emerald, cream and gold design with smoother motion.</li><li><b>3.0–3.1:</b> pie and radar charts, comparison and a visual refresh.</li></ul></section>
+<section class="card an" id="legal"><h2>© Copyright, trademark &amp; terms of use</h2>
+<p><b>Test Examination Result™</b> — By Swastik.</p>
+<p>© 2026 Swastik. All rights reserved. The design, source code, text, graphics, layout, charts and the name “Test Examination Result” are original works protected under applicable copyright law, including the Copyright Act, 1957 (India) and international conventions such as the Berne Convention. The name and branding are claimed as an unregistered trademark (™) of Swastik, subject to the Trade Marks Act, 1999 (India) and equivalent laws elsewhere.</p>
+<h3>You may</h3><ul><li>Use this tool for personal, educational and non-commercial school purposes to create and share student result cards.</li><li>Keep copies of the result cards you generate from your own data.</li></ul>
+<h3>You may not, without written permission from Swastik</h3><ul><li>Copy, clone, republish, sell, sublicense or host this work, or substantial parts of it, as your own.</li><li>Remove or change the copyright, trademark or “By Swastik” notices.</li><li>Use the name “Test Examination Result” or its branding in a way that suggests endorsement or confuses people about its source.</li><li>Use it to create false, misleading or fraudulent marksheets, or to impersonate any school or board.</li></ul>
+<h3>Disclaimer</h3><p>This tool is provided “as is”, without warranty of any kind. Results are calculated from the marks you enter and are for information only. They are not an official certificate, so always check them against your school’s official records. To the extent the law allows, Swastik is not liable for any loss arising from its use.</p>
+<h3>Your data</h3><p>Marks, history, school name and logo stay in your own browser storage and are never uploaded.</p>
+<p style="font-size:12px;color:var(--mut)">This notice is general information, not legal advice. For stronger protection, consider registering the work and the mark with the relevant authorities and speak to a qualified lawyer.</p></section>
+</div>
+
+<div class="tp" data-t="hist">
+<section class="card"><h2>🕘 Result history</h2>
+<p class="cap" id="hn" style="text-align:left;margin:0 0 12px"></p>
+<div class="g g2"><div><label for="hq">Search saved results</label><input id="hq" type="search" placeholder="Name, roll or section" autocomplete="off"></div></div>
+<div class="btns"><button class="b p" id="ex1">⬇ Export all as CSV</button><button class="b" id="hc">🗑 Clear all history</button></div>
+<div id="hlist" style="margin-top:14px"></div></section>
+</div>
+
+<div class="tp" data-t="set">
+<section class="card"><h2>🏫 School identity</h2>
+<div class="g g2"><div><label for="sn">School name on the result card</label><input id="sn" maxlength="24" placeholder="SM" autocomplete="off"></div>
+<div><label for="lf">School logo (PNG or JPG)</label><input id="lf" type="file" accept="image/*"></div></div>
+<div style="display:flex;align-items:center;gap:16px;margin-top:16px;flex-wrap:wrap"><div class="lp" id="lp" aria-hidden="true"></div><div><button class="b" id="lr">Remove logo</button><p class="cap" style="text-align:left">The logo is resized and stored only on this device. It appears in the header and on the result card.</p></div></div></section>
+<section class="card"><h2>💾 Data &amp; offline</h2>
+<ul class="hl"><li id="hs"></li><li id="offs">Checking offline support…</li></ul>
+<div class="btns"><button class="b p" id="ex2">⬇ Export all as CSV</button><button class="b" id="hc2">🗑 Clear all history</button></div></section>
+</div>
+</main>
+<div id="mdl" class="mdl" hidden><div class="mb" role="dialog" aria-modal="true" aria-labelledby="mt" aria-describedby="mm"><h3 id="mt"></h3><p id="mm"></p><div class="btns"><button class="b" id="mc">Cancel</button><button class="b p" id="mo">Confirm</button></div></div></div>
+<div class="ft">© 2026 Swastik · Test Examination Result™ · Calculations run in your browser; nothing is uploaded.</div>
+
+<script>
+const S=["Bengali","English","Mathematics","Physical Science","Life Science","History","Geography"],SH=["Beng","Eng","Math","PhySc","LifeSc","Hist","Geog"];
+const $=id=>document.getElementById(id);
+const tips={Bengali:"read varied prose daily and practise writing short compositions and summaries",English:"build vocabulary with daily reading and practise grammar plus letter and essay writing",Mathematics:"solve a few problems every day, revise formulas, and redo mistakes from past papers",History:"make a timeline of key events and revise using short notes and maps",Geography:"practise map work and link each chapter’s diagrams to its key concepts"};
+tips["Physical Science"]="revise laws and formulas, and practise numericals and labelled diagrams";
+tips["Life Science"]="draw and label diagrams repeatedly and revise processes step by step";
+$("mk").innerHTML=S.map((s,i)=>`<div><label for="m${i}">${s}</label><input id="m${i}" type="number" inputmode="decimal" min="0" max="90" step="0.5" placeholder="out of 90"><div class="em" id="e${i}"></div></div>`).join("");
+const gr=p=>p>=90?"A+":p>=80?"A":p>=70?"B+":p>=60?"B":p>=50?"C":p>=40?"D":"E";
+const rem=p=>p>=90?"Outstanding":p>=80?"Excellent":p>=70?"Very Good":p>=60?"Good":p>=50?"Satisfactory":p>=40?"Needs Improvement":"Poor";
+const lvlc=p=>p>=80?"#059669":p>=60?"#b8860b":p>=40?"#c2623d":"#9f1d1d";
+const f1=n=>Number.isInteger(n)?String(n):n.toFixed(1);
+let cur=null;
+
+function read(){
+  let ok=true;const d={marks:[]};
+  const chk=(id,e,v,msg)=>{const bad=!v;$(id).classList.toggle("err",bad);$(id).setAttribute("aria-invalid",bad);$(e).textContent=bad?msg:"";if(bad)ok=false};
+  d.name=$("nm").value.trim();d.roll=$("rl").value.trim();d.sec=$("sc").value.trim();d.exam=($("ex").value.trim()||"Test Examination").slice(0,28).toUpperCase();
+  chk("nm","e_nm",d.name,"Enter the student’s name");chk("rl","e_rl",d.roll,"Enter the roll number");chk("sc","e_sc",d.sec,"Enter the section");
+  S.forEach((s,i)=>{const raw=$("m"+i).value.trim(),v=Number(raw);
+    const good=raw!==""&&isFinite(v)&&v>=0&&v<=90;
+    $("m"+i).classList.toggle("err",!good);$("m"+i).setAttribute("aria-invalid",!good);$("e"+i).textContent=good?"":(raw===""?"Enter marks":"Marks must be between 0 and 90");
+    if(!good)ok=false;d.marks.push(v)});
+  return ok?d:null;
+}
+function calc(d){
+  const w=d.marks.reduce((a,b)=>a+b,0),tot=w+70,pct=tot/7,g=gr(pct);
+  const subs=S.map((n,i)=>({n,sh:SH[i],m:d.marks[i],p:d.marks[i]/90*100}));
+  const sorted=[...subs].sort((a,b)=>b.m-a.m);
+  let r=0;sorted.forEach((s,i)=>{if(i===0||s.m!==sorted[i-1].m)r=i+1;s.rank=r});
+  const pass=subs.every(s=>s.m>=30);
+  return{...d,w,tot,pct,g,subs,sorted,pass,hi:sorted[0],lo:sorted[sorted.length-1],lvl:pct>=90?"Outstanding":pct>=80?"Excellent":pct>=70?"Very Good":pct>=60?"Good":pct>=50?"Average":pct>=40?"Below Average":"Needs Attention"};
+}
+function show(R){
+  $("res").style.display="block";
+  const c=lvlc(R.pct);
+  $("stt").innerHTML="";
+  const items=[["Student",R.name],["Roll / Section",R.roll+" / "+R.sec],["Total (out of 700)",f1(R.tot)],["Written + Internal",f1(R.w)+" + 70"],["Percentage",R.pct.toFixed(2)+"%"],["Grade · Result",R.g+" · "+(R.pass?"PASS":"FAIL")],["Strongest",R.hi.n+" ("+f1(R.hi.m)+")"],["Weakest",R.lo.n+" ("+f1(R.lo.m)+")"]];
+  items.forEach(([a,b])=>{const e=document.createElement("div");e.className="st";const s=document.createElement("span");s.textContent=a;const v=document.createElement("div");v.textContent=b;e.append(s,v);$("stt").append(e)});
+  $("lvl").textContent="Overall: "+R.lvl;$("lvl").style.cssText=`background:${c}22;color:${c}`;
+  const rc=$("rc");rc.style.stroke=c;rc.style.strokeDashoffset=427.3;
+  let n=0;const tgt=R.pct,t0=performance.now();
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{rc.style.strokeDashoffset=427.3*(1-Math.min(R.pct,100)/100)}));
+  (function tick(t){const k=Math.min((t-t0)/1100,1);$("pc").textContent=(tgt*k).toFixed(1)+"%";if(k<1)requestAnimationFrame(tick)})(t0);
+  $("bars").innerHTML=R.subs.map(s=>`<div class="bar"><div class="t"><span>${s.n}</span><span>${f1(s.m)}/90 · ${gr(s.p)}</span></div><div class="tr"><div class="f" data-w="${s.p}" style="background:${lvlc(s.p)}"></div></div></div>`).join("")+`<div class="bar"><div class="t"><span>Internal (fixed)</span><span>70/70</span></div><div class="tr"><div class="f" data-w="100" style="background:#064e3b"></div></div></div>`;
+  setTimeout(()=>document.querySelectorAll(".f").forEach(e=>e.style.width=e.dataset.w+"%"),60);
+  $("rank").innerHTML=R.sorted.map(s=>`<div class="rk"><i>${s.rank}</i>${s.n}<span>${f1(s.m)} · ${rem(s.p)}</span></div>`).join("");
+  const bw=56,H=240;let svg=`<svg viewBox="0 0 ${S.length*bw+40} ${H+34}" role="img" aria-label="Subject marks chart">`;
+  [0,45,90].forEach(v=>{const y=H-v/90*(H-30);svg+=`<line x1="30" x2="${S.length*bw+36}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="26" y="${y+4}" text-anchor="end" font-size="10" fill="var(--mut)">${v}</text>`});
+  R.subs.forEach((s,i)=>{const h=s.m/90*(H-30),x=40+i*bw;svg+=`<rect x="${x}" y="${H-h}" width="34" height="${h}" rx="6" fill="${lvlc(s.p)}"><animate attributeName="height" from="0" to="${h}" dur=".9s" fill="freeze"/><animate attributeName="y" from="${H}" to="${H-h}" dur=".9s" fill="freeze"/></rect><text x="${x+17}" y="${H-h-5}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">${f1(s.m)}</text><text x="${x+17}" y="${H+16}" text-anchor="middle" font-size="10" fill="var(--mut)">${SH[i]}</text>`});
+  $("ch").innerHTML=svg+"</svg>";
+  $("an").innerHTML=analysis(R);$("tgt").innerHTML=target(R);renderOverview(R);renderCmp();renderAnim(R);lock();a11y(R);{const sl=$("seal");sl.textContent="★ Grade "+R.g;sl.style.animation="none";void sl.offsetWidth;sl.style.animation=""}
+  drawPrev(R);
+  if(R.pct>=80)confetti();
+  setTimeout(()=>{go("res");const p=$("tp-res");p&&p.focus({preventScroll:true})},40);
+}
+function analysis(R){
+  const hi=R.hi,lo=R.lo,gap=hi.m-lo.m;
+  const strong=R.subs.filter(s=>s.p>=80),weak=R.subs.filter(s=>s.p<60);
+  const low2=[...R.sorted].reverse().slice(0,2);
+  let o=R.pct>=90?"This is an outstanding performance. You have mastered the syllabus and show excellent command across subjects.":R.pct>=80?"This is an excellent result with strong command across most subjects.":R.pct>=70?"A very good performance. You have a solid base and a few focused improvements can lift you into the top band.":R.pct>=60?"A good, steady performance. Consistent revision can move you to the next grade.":R.pct>=50?"An average result with clear room to grow. Targeted practice will make a visible difference.":"This result shows that more support and a structured study plan are needed, but it is very recoverable with steady effort.";
+  let h=`<p><b>Overview:</b> ${esc(R.name)} scored <b>${f1(R.tot)}/700</b> (${R.pct.toFixed(2)}%), Grade <b>${R.g}</b>. ${o}${R.pass?"":" Some subjects are below the pass mark of 30, so these need priority."}</p>`;
+  h+=`<p><b>Highest:</b> ${hi.n} with ${f1(hi.m)}/90 (${hi.p.toFixed(1)}%). <b>Lowest:</b> ${lo.n} with ${f1(lo.m)}/90 (${lo.p.toFixed(1)}%). ${gap===0?"Your marks are perfectly balanced.":gap<=10?"Your marks are very consistent, with only a "+f1(gap)+"-mark spread.":"There is a "+f1(gap)+"-mark gap between your best and weakest subject, so balancing them is the quickest way to raise your total."}</p>`;
+  h+=`<h3>💪 Strengths</h3><ul>${(strong.length?strong:[hi]).map(s=>`<li>${s.n} – ${f1(s.m)}/90 (${rem(s.p)}). Keep up the habits that work here.</li>`).join("")}</ul>`;
+  h+=`<h3>🎯 Areas to improve</h3><ul>${(weak.length?weak:[lo]).map(s=>`<li>${s.n} – ${f1(s.m)}/90 (${rem(s.p)}).</li>`).join("")}</ul>`;
+  h+=`<h3>📘 Personalised advice</h3><ul>${low2.map(s=>`<li><b>${s.n}:</b> ${tips[s.n]}. Aim for about ${f1(Math.min(90,Math.ceil(s.m+8)))}/90 next time.</li>`).join("")}<li>Use ${hi.n} as your model: apply the same study routine to ${lo.n}.</li><li>Practise previous years’ question papers under timed conditions.</li></ul>`;
+  h+=`<h3>🌟 Encouragement</h3><p>${R.pct>=80?"Fantastic work! Stay curious and keep challenging yourself.":R.pct>=60?"You are on the right track. Small daily efforts add up to big results. Keep going!":"Every great result starts with one small step. Believe in yourself, ask teachers for help, and keep trying. You can improve."}</p>`;
+  return h;
+}
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function target(R){
+  if(R.pct>=90)return `<p>You are already in the top grade band (<b>A+</b>). Keep every subject above 72/90 to stay there.</p>`;
+  const t=[90,80,70,60,50,40].filter(v=>v>R.pct).pop(),need=Math.ceil(t*7-R.tot);
+  const ws=[...R.sorted].reverse().slice(0,3),per=Math.ceil(need/ws.length),room=ws.reduce((a,s)=>a+(90-s.m),0);
+  let h=`<p>Next grade: <b>${gr(t)}</b> at ${t}%. You need <b>${f1(need)} more marks</b> (a total of ${f1(R.tot+need)}/700).</p>`;
+  h+=need<=room?`<p>A realistic plan is about <b>${per}</b> extra marks in each of your three weakest subjects: ${ws.map(s=>s.n+" → "+f1(Math.min(90,s.m+per))+"/90").join(", ")}.</p>`:`<p>This gap is wider than your three weakest subjects can cover, so spread the improvement across all subjects.</p>`;
+  return h+`<div class="bar"><div class="tr"><div class="f" data-w="${Math.max(0,Math.min(100,(R.pct-(t-10))/10*100))}" style="background:var(--pri)"></div></div></div>`;
+}
+/* ---------- v3 charts & compare ---------- */
+const PC=["#d4a017","#c2623d","#7c9a6d","#8b5e3c"],peers=[];
+function pieSvg(items,label){
+  const tot=items.reduce((a,i)=>a+i.v,0)||1;let a=-Math.PI/2,lg="",sv=`<svg viewBox="0 0 340 190" role="img" aria-label="${label}"><g transform="translate(95 95)">`;
+  items.forEach((it,i)=>{const f=it.v/tot,b=a+f*2*Math.PI;
+    if(f>=.9999)sv+=`<circle r="85" fill="${it.c}"/>`;
+    else if(f>0){const x1=85*Math.cos(a),y1=85*Math.sin(a),x2=85*Math.cos(b),y2=85*Math.sin(b);sv+=`<path d="M0 0L${x1} ${y1}A85 85 0 ${f>.5?1:0} 1 ${x2} ${y2}Z" fill="${it.c}" stroke="var(--card)" stroke-width="2"/>`}
+    a=b;lg+=`<rect x="200" y="${14+i*24}" width="11" height="11" rx="3" fill="${it.c}"/><text x="217" y="${23+i*24}" font-size="11" fill="var(--ink)">${it.l} ${(f*100).toFixed(1)}%</text>`});
+  return sv+`</g>${lg}</svg>`;
+}
+function radar(series){
+  const n=7,cx=150,cy=140,r=100,pt=(i,k)=>{const an=-Math.PI/2+i*2*Math.PI/n;return[cx+r*k*Math.cos(an),cy+r*k*Math.sin(an)]};
+  let s=`<svg viewBox="0 0 300 285" role="img" aria-label="Seven-sided subject radar chart">`;
+  [.25,.5,.75,1].forEach(k=>{s+=`<polygon points="${S.map((_,i)=>pt(i,k).join(",")).join(" ")}" fill="none" stroke="var(--line)"/>`});
+  S.forEach((_,i)=>{const[p,q]=pt(i,1),[lx,ly]=pt(i,1.17);s+=`<line x1="${cx}" y1="${cy}" x2="${p}" y2="${q}" stroke="var(--line)"/><text x="${lx}" y="${ly+3}" text-anchor="middle" font-size="10" fill="var(--mut)">${SH[i]}</text>`});
+  series.forEach(se=>{const k=v=>Math.max(0,Math.min(1,v/90));s+=`<polygon points="${se.v.map((v,i)=>pt(i,k(v)).join(",")).join(" ")}" fill="${se.c}" fill-opacity=".18" stroke="${se.c}" stroke-width="2.2"/>`;se.v.forEach((v,i)=>{const[p,q]=pt(i,k(v));s+=`<circle cx="${p}" cy="${q}" r="3" fill="${se.c}"/>`})});
+  return s+"</svg>";
+}
+function renderOverview(R){
+  const C=["#064e3b","#059669","#34d399","#d4a017","#c2623d","#7c9a6d","#a8a29e"];
+  $("pie").innerHTML=pieSvg(R.subs.map((s,i)=>({l:s.sh,v:s.m,c:C[i]})),"Pie chart of each subject’s share of written marks")+`<p class="cap">Share of each subject in your ${f1(R.w)} written marks</p>`;
+  $("pie2").innerHTML=pieSvg([{l:"Written",v:R.w,c:"#047857"},{l:"Internal",v:70,c:"#d4a017"},{l:"Marks lost",v:630-R.w,c:"#dccfa8"}],"Pie chart of the 700 total")+`<p class="cap">Out of 700: scored ${f1(R.tot)}, lost ${f1(630-R.w)}</p>`;
+  $("rad").innerHTML=radar([{v:R.marks,c:"#047857"},{v:Array(7).fill(30),c:"#c2623d"}])+`<div class="lgd"><span><i style="background:#047857"></i>Your marks</span><span><i style="background:#c2623d"></i>Pass mark (30)</span></div><p class="cap">Closer to the outer edge means closer to 90/90. A rounder shape means more balanced subjects.</p>`;
+}
+function renderCmp(){
+  const R=last,box=$("cmp");
+  if(!R){box.innerHTML="";return}
+  if(!peers.length){box.innerHTML=`<p class="cap" style="text-align:left">No one added yet. Add a classmate above to see a side-by-side comparison.</p>`;return}
+  const all=[{name:"You",m:R.marks,c:"#047857"},...peers.map((p,i)=>({name:p.name,m:p.m,c:PC[i]}))],tot=m=>m.reduce((x,y)=>x+y,0)+70;
+  const order=[...all].sort((a,b)=>tot(b.m)-tot(a.m)),tm=Math.max(...all.map(a=>tot(a.m)));
+  let h=`<div class="chips">${peers.map((p,i)=>`<button class="b" data-i="${i}"><span style="color:${PC[i]}">●</span> ${esc(p.name)} ✕</button>`).join("")}</div>`;
+  h+=`<div class="g g2"><div class="cv">${radar(all.map(a=>({v:a.m,c:a.c})))}<div class="lgd">${all.map(a=>`<span><i style="background:${a.c}"></i>${esc(a.name)}</span>`).join("")}</div></div>`;
+  h+=`<div class="chart"><table class="ct"><tr><th>Subject</th>${all.map(a=>`<th>${esc(a.name)}</th>`).join("")}<th>Avg</th></tr>`;
+  S.forEach((s,i)=>{const mx=Math.max(...all.map(a=>a.m[i])),av=all.reduce((x,a)=>x+a.m[i],0)/all.length;h+=`<tr><td>${s}</td>${all.map(a=>`<td class="${a.m[i]===mx?"top":""}">${f1(a.m[i])}</td>`).join("")}<td>${av.toFixed(1)}</td></tr>`});
+  h+=`<tr class="tt"><td>Total /700</td>${all.map(a=>`<td class="${tot(a.m)===tm?"top":""}">${f1(tot(a.m))}</td>`).join("")}<td>${(all.reduce((x,a)=>x+tot(a.m),0)/all.length).toFixed(1)}</td></tr></table></div></div>`;
+  h+=`<div class="note" style="margin:14px 0 0"><div>Your position: <b>${order.indexOf(all[0])+1} of ${all.length}</b> by total marks. Green cells show the top mark in each row.</div>${peers.map(p=>{const w=S.filter((_,i)=>R.marks[i]>p.m[i]).length,l=S.filter((_,i)=>R.marks[i]<p.m[i]).length,d=tot(R.marks)-tot(p.m);return `<div>You vs ${esc(p.name)}: ahead in ${w} subjects, behind in ${l}, total ${d>=0?"+":""}${f1(d)}.</div>`}).join("")}</div>`;
+  box.innerHTML=h;
+}
+/* ---------- result card (canvas) ---------- */
+function card(R){
+  const W=1240,H=1754,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
+  const NAVY="#064e3b",BLUE="#047857",LT="#f6efdd",SERIF="'Playfair Display',Georgia,serif",SANS="Inter,Arial,sans-serif";
+  const T=(s,px,py,o={})=>{x.font=o.f||`500 24px ${SANS}`;x.fillStyle=o.c||"#12261c";x.textAlign=o.a||"left";x.textBaseline="middle";if(o.ls)x.letterSpacing=o.ls;else x.letterSpacing="0px";x.fillText(s,px,py)};
+  const RR=(a,b,w,h,r,fill,stroke)=>{x.beginPath();x.roundRect(a,b,w,h,r);if(fill){x.fillStyle=fill;x.fill()}if(stroke){x.strokeStyle=stroke;x.lineWidth=2;x.stroke()}};
+  x.fillStyle="#fffaf0";x.fillRect(0,0,W,H);
+  x.strokeStyle=NAVY;x.lineWidth=8;x.strokeRect(28,28,W-56,H-56);x.strokeStyle="#c9971c";x.lineWidth=3;x.strokeRect(44,44,W-88,H-88);
+  // watermark
+  x.save();x.globalAlpha=.045;x.translate(W/2,H/2+60);x.rotate(-.5);T(SCHOOL.toUpperCase().slice(0,6),0,0,{f:`800 ${SCHOOL.length>4?220:300}px ${SERIF}`,c:NAVY,a:"center"});x.restore();
+  // header
+  const g=x.createLinearGradient(60,60,W-60,260);g.addColorStop(0,NAVY);g.addColorStop(1,BLUE);x.fillStyle=g;x.fillRect(60,60,W-120,200);
+  x.beginPath();x.arc(170,160,62,0,7);x.fillStyle="#fff";x.fill();x.lineWidth=5;x.strokeStyle="#e8c872";x.stroke();
+  if(logoImg&&logoImg.complete&&logoImg.naturalWidth){x.save();x.beginPath();x.arc(170,160,57,0,7);x.clip();x.drawImage(logoImg,113,103,114,114);x.restore()}else T(initials(),170,160,{f:`800 ${initials().length>3?28:34}px ${SERIF}`,c:NAVY,a:"center"});
+  {let fs=78;const nm=SCHOOL.toUpperCase();x.font=`800 ${fs}px ${SERIF}`;x.letterSpacing="8px";while(x.measureText(nm).width>700&&fs>30){fs-=2;x.font=`800 ${fs}px ${SERIF}`}T(nm,W/2+40,140,{f:`800 ${fs}px ${SERIF}`,c:"#fff",a:"center",ls:"8px"})}
+  T(R.exam+" · RESULT CARD",W/2+40,205,{f:`600 25px ${SANS}`,c:"#f3e3b3",a:"center",ls:"4px"});
+  RR(W/2-200,278,400,44,22,NAVY);T("STUDENT PROGRESS REPORT",W/2,300,{f:`700 20px ${SANS}`,c:"#fff",a:"center",ls:"3px"});
+  // details
+  RR(70,350,W-140,130,14,LT,"#dccfa8");
+  const dt=[["STUDENT NAME",R.name,90,385],["ROLL NUMBER",R.roll,720,385],["SECTION",R.sec,90,448],["DATE OF ISSUE",new Date().toLocaleDateString("en-GB",{day:"2-digit",month:"long",year:"numeric"}),720,448]];
+  dt.forEach(([l,v,px,py])=>{T(l,px,py-10,{f:`600 15px ${SANS}`,c:"#6b7a63",ls:"2px"});let s=v;x.font=`700 28px ${SANS}`;while(x.measureText(s).width>480&&s.length>3)s=s.slice(0,-2);if(s!==v)s+="…";T(s,px+0,py+16,{f:`700 28px ${SANS}`,c:NAVY})});
+  // table
+  const cw=[56,300,110,140,100,100,200,94],cx=[];let a=70;cw.forEach(w=>{cx.push(a);a+=w});
+  const hd=["#","SUBJECT","FULL","OBTAINED","%","GRADE","REMARK","RANK"];
+  x.fillStyle=NAVY;x.fillRect(70,510,1100,56);hd.forEach((h,i)=>T(h,cx[i]+(i===1||i===6?14:cw[i]/2),538,{f:`700 17px ${SANS}`,c:"#fff",a:i===1||i===6?"left":"center",ls:"1px"}));
+  const rk={};R.sorted.forEach(s=>rk[s.n]=s.rank);
+  R.subs.forEach((s,i)=>{const y=566+i*62;x.fillStyle=i%2?"#fbf6e8":"#fff";x.fillRect(70,y,1100,62);
+    const cells=[i+1,s.n,"90",f1(s.m),s.p.toFixed(1),gr(s.p),rem(s.p),rk[s.n]];
+    cells.forEach((v,j)=>T(String(v),cx[j]+(j===1||j===6?14:cw[j]/2),y+31,{f:(j===3||j===5?`700 25px ${SANS}`:`500 23px ${SANS}`),c:j===5?lvlc(s.p):j===3?NAVY:"#12261c",a:j===1||j===6?"left":"center"}))});
+  x.strokeStyle="#dccfa8";x.lineWidth=1.5;x.strokeRect(70,566,1100,434);
+  [[ "WRITTEN TOTAL (7 × 90)","630",f1(R.w),"#fbf6e8"],["INTERNAL ASSESSMENT","70","70","#fff"],["GRAND TOTAL","700",f1(R.tot),NAVY]].forEach(([l,fm,o,bg],i)=>{
+    const y=1000+i*58,dark=bg===NAVY;x.fillStyle=bg;x.fillRect(70,y,1100,58);const col=dark?"#fff":NAVY;
+    T(l,90,y+29,{f:`700 22px ${SANS}`,c:col,ls:"1px"});T(fm,cx[2]+55,y+29,{f:`600 23px ${SANS}`,c:col,a:"center"});T(o,cx[3]+70,y+29,{f:`800 27px ${SANS}`,c:col,a:"center"})});
+  x.strokeStyle=NAVY;x.lineWidth=2.5;x.strokeRect(70,1000,1100,174);
+  // summary
+  const c1=lvlc(R.pct),bx=[["PERCENTAGE",R.pct.toFixed(2)+"%"],["GRADE",R.g],["RESULT",R.pass?"PASS":"FAIL"],["PERFORMANCE",R.lvl]];
+  bx.forEach(([l,v],i)=>{const px=70+i*281;RR(px,1204,257,116,16,LT,"#dccfa8");T(l,px+128,1233,{f:`600 15px ${SANS}`,c:"#6b7a63",a:"center",ls:"2px"});
+    T(v,px+128,1280,{f:`800 ${v.length>8?30:44}px ${SANS}`,c:i===2?(R.pass?"#16a34a":"#dc2626"):i===0||i===1?c1:NAVY,a:"center"})});
+  // ranking
+  T("SUBJECT RANKING · HIGHEST TO LOWEST",70,1362,{f:`700 20px ${SANS}`,c:NAVY,ls:"2px"});x.fillStyle=BLUE;x.fillRect(70,1380,90,4);
+  R.sorted.forEach((s,i)=>{const y=1408+i*30;T(`${s.rank}.`,76,y,{f:`700 19px ${SANS}`,c:NAVY});T(s.n,110,y,{f:`500 19px ${SANS}`});
+    RR(300,y-9,380,18,9,"#eadfc2");RR(300,y-9,Math.max(18,380*s.m/90),18,9,lvlc(s.p));T(f1(s.m),705,y,{f:`700 19px ${SANS}`,c:NAVY})});
+  RR(790,1396,380,100,14,"#e8f8ee","#a7e0bb");T("STRONGEST SUBJECT",810,1424,{f:`600 14px ${SANS}`,c:"#15803d",ls:"2px"});T(R.hi.n,810,1458,{f:`800 28px ${SANS}`,c:"#14532d"});T(`${f1(R.hi.m)}/90 · ${rem(R.hi.p)}`,810,1485,{f:`500 18px ${SANS}`,c:"#166534"});
+  RR(790,1510,380,100,14,"#fff4e5","#f5cf9a");T("NEEDS MOST ATTENTION",810,1538,{f:`600 14px ${SANS}`,c:"#b45309",ls:"2px"});T(R.lo.n,810,1572,{f:`800 28px ${SANS}`,c:"#78350f"});T(`${f1(R.lo.m)}/90 · ${rem(R.lo.p)}`,810,1599,{f:`500 18px ${SANS}`,c:"#92400e"});
+  // footer
+  RR(250,1640,W-500,44,22,NAVY);T("Total Marks: 700 (630 Written + 70 Internal)",W/2,1662,{f:`700 22px ${SANS}`,c:"#fff",a:"center"});
+  x.strokeStyle="#6b7a63";x.lineWidth=1.5;[[130,"Class Teacher"],[W-370,"Headmaster"]].forEach(([px,l])=>{x.beginPath();x.moveTo(px,1712);x.lineTo(px+240,1712);x.stroke();T(l,px+120,1730,{f:`500 16px ${SANS}`,c:"#6b7a63",a:"center"})});
+  T("Computer-generated result card · Test Examination Result™ · By Swastik",W/2,1730,{f:`400 14px ${SANS}`,c:"#8d977f",a:"center"});
+  return c;
+}
+async function drawPrev(R){
+  try{await Promise.all(["800 30px 'Playfair Display'","700 20px Inter","500 20px Inter","800 20px Inter","600 20px Inter"].map(f=>document.fonts.load(f)))}catch(e){}
+  try{await logoReady}catch(e){}
+  cur=card(R);$("prev").src=cur.toDataURL("image/png");
+  $("dm").textContent="Tip: if a download is blocked, press and hold the image below to save it.";
+}
+const fname=ext=>"Test_Result_"+(cur&&last?last.name.replace(/[^a-z0-9]+/gi,"_"):"Student")+"."+ext;
+let last=null;
+async function save(blob,ext,fn){
+  const name=fn||fname(ext);
+  let dl=null;try{dl=window.claude?await claude.use("downloads"):null}catch(e){}
+  if(dl){try{await dl.save({filename:name,data:blob});return}catch(e){if(e&&e.code==="declined")return}}
+  try{const f=new File([blob],name,{type:blob.type||"application/octet-stream"});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:name});return}}catch(e){if(e&&e.name==="AbortError")return}
+  const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);
+  $("dm").textContent="If nothing downloaded, press and hold the card image below to save it.";
+}
+const dataBlob=u=>{const[h,b]=u.split(","),m=/:(.*?);/.exec(h)[1],bin=atob(b),a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return new Blob([a],{type:m})};
+$("dp").onclick=()=>{if(!cur)return;cur.toBlob(b=>save(b||dataBlob(cur.toDataURL("image/png")),"png"),"image/png")};
+async function makePdf(c){
+  const jb=await new Promise(r=>c.toBlob(r,"image/jpeg",.92));if(!jb)throw 0;
+  const jp=new Uint8Array(await jb.arrayBuffer()),enc=new TextEncoder(),parts=[],off=[];let len=0;
+  const add=u=>{parts.push(u);len+=u.length},txt=t=>add(enc.encode(t)),obj=(n,body)=>{off[n]=len;txt(n+" 0 obj\n"+body+"\nendobj\n")};
+  txt("%PDF-1.4\n");
+  obj(1,"<</Type/Catalog/Pages 2 0 R>>");obj(2,"<</Type/Pages/Kids[3 0 R]/Count 1>>");
+  obj(3,"<</Type/Page/Parent 2 0 R/MediaBox[0 0 595.28 841.89]/Resources<</XObject<</Im0 4 0 R>>>>/Contents 5 0 R>>");
+  off[4]=len;txt(`4 0 obj\n<</Type/XObject/Subtype/Image/Width ${c.width}/Height ${c.height}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${jp.length}>>\nstream\n`);add(jp);txt("\nendstream\nendobj\n");
+  const cs="q 595.28 0 0 841.89 0 0 cm /Im0 Do Q";obj(5,`<</Length ${cs.length}>>\nstream\n${cs}\nendstream`);
+  const x=len;let xr="xref\n0 6\n0000000000 65535 f \n";for(let i=1;i<=5;i++)xr+=String(off[i]).padStart(10,"0")+" 00000 n \n";
+  txt(xr+`trailer\n<</Size 6/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`);
+  return new Blob(parts,{type:"application/pdf"});
+}
+$("df").onclick=async()=>{if(!cur)return;try{save(await makePdf(cur),"pdf")}catch(e){$("dm").textContent="Couldn’t build the PDF. Use Download PNG instead."}};
+
+/* ---------- confetti ---------- */
+function confetti(){
+  const cv=$("cf"),x=cv.getContext("2d");cv.width=innerWidth;cv.height=innerHeight;
+  const cols=["#047857","#5fd3a0","#facc15","#22c55e","#c2623d","#fff"];
+  const P=Array.from({length:160},()=>({x:Math.random()*cv.width,y:-20-Math.random()*cv.height*.5,w:6+Math.random()*7,h:8+Math.random()*8,v:2+Math.random()*4,r:Math.random()*6,s:(Math.random()-.5)*.3,d:(Math.random()-.5)*2,c:cols[Math.random()*cols.length|0]}));
+  const t0=performance.now();
+  (function f(t){x.clearRect(0,0,cv.width,cv.height);P.forEach(p=>{p.y+=p.v;p.x+=p.d;p.r+=p.s;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.w/2,-p.h/2,p.w,p.h);x.restore()});
+    if(t-t0<4200)requestAnimationFrame(f);else x.clearRect(0,0,cv.width,cv.height)})(t0);
+}
+
+/* ---------- events ---------- */
+$("go").onclick=()=>{const d=read();if(!d){const e=document.querySelector(".err");e&&e.focus();return}last=calc(d);saveRec(last);updateEditUI();show(last)};
+function reset(){["nm","rl","sc","ex",...S.map((_,i)=>"m"+i)].forEach(id=>{$(id).value="";$(id).classList.remove("err")});document.querySelectorAll(".em").forEach(e=>{if(e.id!=="dm")e.textContent=""});$("res").style.display="none";cur=last=null;peers.length=0;document.querySelectorAll("#res .card").forEach(c=>c.classList.remove("in"));curId=null;updateEditUI();lock();go("in",true);$("cmp").innerHTML="";$("cn").value="";S.forEach((_,i)=>$("c"+i).value="");$("prev").removeAttribute("src");window.scrollTo({top:0,behavior:"smooth"});$("nm").focus()}
+$("rs0").onclick=askReset;$("rs1").onclick=askReset;
+$("cm").innerHTML=S.map((s,i)=>`<div><label for="c${i}">${s}</label><input id="c${i}" type="number" inputmode="decimal" min="0" max="90" step="0.5" placeholder="out of 90"></div>`).join("");
+$("pa").onclick=()=>{const nm=$("cn").value.trim(),v=S.map((_,i)=>$("c"+i).value.trim());
+  if(!nm||v.some(x=>x===""||!isFinite(+x)||+x<0||+x>90)){$("ce").textContent="Enter a name and marks from 0 to 90 for all 7 subjects.";return}
+  if(peers.length>=4){$("ce").textContent="You can compare with up to 4 people.";return}
+  peers.push({name:nm,m:v.map(Number)});$("ce").textContent="";$("cn").value="";S.forEach((_,i)=>$("c"+i).value="");renderCmp()};
+$("pclr").onclick=()=>{peers.length=0;renderCmp()};
+$("cmp").onclick=e=>{const b=e.target.closest("[data-i]");if(b){peers.splice(+b.dataset.i,1);renderCmp()}};
+$("cp").onclick=async()=>{if(!last)return;const R=last,tx=`${SCHOOL} Result · ${R.name} · Roll ${R.roll} · Section ${R.sec}\nTotal: ${f1(R.tot)}/700 (630 Written + 70 Internal)\nPercentage: ${R.pct.toFixed(2)}% · Grade ${R.g} · ${R.pass?"PASS":"FAIL"}\nStrongest: ${R.hi.n} (${f1(R.hi.m)}/90) · Weakest: ${R.lo.n} (${f1(R.lo.m)}/90)`;try{await navigator.clipboard.writeText(tx);$("dm").textContent="Summary copied."}catch(e){$("dm").textContent="Copying isn’t available here. Select and copy the details from the page instead."}};
+$("sm").onclick=()=>{$("nm").value="Arunavo Das";$("rl").value="14";$("sc").value="A";[78,72,85,69,74,66,71].forEach((v,i)=>$("m"+i).value=v)};
+document.querySelectorAll("input").forEach(i=>i.addEventListener("keydown",e=>{if(e.key==="Enter")$("go").click()}));
+const darkNow=()=>{const t=document.documentElement.dataset.theme;return t?t==="dark":matchMedia("(prefers-color-scheme:dark)").matches};
+function themeUI(){const d=darkNow(),i=$("ti");i.textContent=d?"☀️":"🌙";$("tg").setAttribute("aria-pressed",d);$("tg").title=d?"Switch to light mode":"Switch to dark mode";const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=d?"#022c22":"#064e3b";i.classList.remove("spin");void i.offsetWidth;i.classList.add("spin")}
+function setTheme(t,x,y){
+  const h=document.documentElement,apply=()=>{h.dataset.theme=t;try{localStorage.setItem("ter:theme",t)}catch(e){}themeUI()};
+  if(document.startViewTransition&&!matchMedia("(prefers-reduced-motion:reduce)").matches){
+    const tr=document.startViewTransition(apply);
+    tr.ready.then(()=>{const r=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));h.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${r}px at ${x}px ${y}px)`]},{duration:700,easing:"cubic-bezier(.22,1,.36,1)",pseudoElement:"::view-transition-new(root)"})}).catch(()=>{});
+  }else{h.classList.add("tx");apply();setTimeout(()=>h.classList.remove("tx"),800)}
+}
+$("tg").onclick=e=>{const r=e.currentTarget.getBoundingClientRect();setTheme(darkNow()?"light":"dark",r.left+r.width/2,r.top+r.height/2)};
+matchMedia("(prefers-color-scheme:dark)").addEventListener&&matchMedia("(prefers-color-scheme:dark)").addEventListener("change",()=>{let saved=null;try{saved=localStorage.getItem("ter:theme")}catch(e){}if(!saved)themeUI()});
+themeUI();
+/* v3.2 motion touches */
+(function(){
+  const io="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");const t=e.target;setTimeout(()=>t.style.transitionDelay="0ms",1100)}}),{threshold:.06}):null;
+  document.querySelectorAll(".card").forEach((c,i)=>{c.classList.add("rv");c.style.transitionDelay=(i%3)*90+"ms";if(io)io.observe(c);else c.classList.add("in")});
+  const sp=$("sp");addEventListener("scroll",()=>{const h=document.documentElement.scrollHeight-innerHeight;sp.style.width=(h>0?scrollY/h*100:0)+"%"},{passive:true});
+  document.addEventListener("pointerdown",e=>{const b=e.target.closest("button.b");if(!b)return;const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height),k=document.createElement("span");k.className="rp";k.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;b.appendChild(k);setTimeout(()=>k.remove(),700)});
+})();
+/* v3.3 tabs + animated graphs */
+function lock(){document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("lk",["res","ch","ins","cmp"].includes(b.dataset.t)&&!last))}
+let tt;function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),2200)}
+function go(t,quiet){
+  if(["res","ch","ins","cmp"].includes(t)&&!last){toast("Generate a result first");t="in"}
+  document.querySelectorAll(".tp").forEach(p=>p.classList.toggle("on",p.dataset.t===t));
+  document.querySelectorAll(".tab").forEach(b=>{const on=b.dataset.t===t;b.classList.toggle("on",on);b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1});
+  if(t==="ch")playAnim();
+  if(!quiet)window.scrollTo({top:Math.max(0,document.querySelector("main").offsetTop-6),behavior:"smooth"});
+}
+function renderAnim(R){
+  const W=440,H=260,L=34,Rr=20,T=28,B=40,bw=(W-L-Rr)/6,X=i=>L+i*bw,Y=v=>T+(H-T-B)*(1-v/90),pts=R.subs.map((s,i)=>[X(i),Y(s.m)]);
+  let d="M"+pts[0].join(" ");
+  for(let i=1;i<pts.length;i++){const[x0,y0]=pts[i-1],[x1,y1]=pts[i],m=(x0+x1)/2;d+=`C${m} ${y0} ${m} ${y1} ${x1} ${y1}`}
+  let g=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Animated line graph of subject marks"><defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#047857" stop-opacity=".45"/><stop offset="1" stop-color="#047857" stop-opacity="0"/></linearGradient></defs>`;
+  [0,30,60,90].forEach(v=>{g+=`<line x1="${L}" x2="${W-Rr}" y1="${Y(v)}" y2="${Y(v)}" stroke="${v===30?"#c2623d":"var(--line)"}"${v===30?' stroke-dasharray="5 5"':""}/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end" font-size="10" fill="var(--mut)">${v}</text>`});
+  g+=`<text x="${W-Rr}" y="${Y(30)-5}" text-anchor="end" font-size="10" fill="#c2623d">pass mark</text><path class="lc-area" d="${d}L${pts[6][0]} ${Y(0)}L${pts[0][0]} ${Y(0)}Z" fill="url(#ag)"/><path class="lc-line" pathLength="1" d="${d}" fill="none" stroke="#047857" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>`;
+  R.subs.forEach((s,i)=>{const[x,y]=pts[i];g+=`<circle class="lc-pt" style="--i:${i}" cx="${x}" cy="${y}" r="6.5" fill="${lvlc(s.p)}" stroke="var(--card)" stroke-width="2.5"/><text class="lc-v" style="--i:${i}" x="${x}" y="${y-13}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">${f1(s.m)}</text><text x="${x}" y="${H-16}" text-anchor="middle" font-size="11" fill="var(--mut)">${SH[i]}</text>`});
+  $("lcw").innerHTML=g+"</svg>";
+  $("race").innerHTML=R.sorted.map((s,i)=>`<div class="rr"><span>${s.n}</span><div class="rt2"><div class="rf2" style="--w:${s.p}%;--i:${i};--c:${lvlc(s.p)};--c2:#d4a017"></div></div><b data-v="${s.m}" data-i="${i}">0</b></div>`).join("");
+}
+function playAnim(){
+  const box=$("anim");if(!box||!last)return;
+  const tok=playAnim.k=(playAnim.k||0)+1;
+  box.classList.remove("go");void box.offsetWidth;box.classList.add("go");
+  const t0=performance.now();
+  document.querySelectorAll("#race b").forEach(b=>{const v=+b.dataset.v,dl=b.dataset.i*130;b.textContent="0";
+    (function tick(t){if(tok!==playAnim.k)return;const k=Math.min(Math.max((t-t0-dl)/1500,0),1),e=1-Math.pow(1-k,3);b.textContent=f1(k<1?Math.round(v*e*2)/2:v);if(k<1)requestAnimationFrame(tick)})(t0)});
+}
+$("tabs").onclick=e=>{const b=e.target.closest(".tab");if(b)go(b.dataset.t)};
+$("rplay").onclick=playAnim;
+lock();
+/* v3.4 history, editing, logo, CSV, accessibility, offline */
+if(!CanvasRenderingContext2D.prototype.roundRect)CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){r=Math.min(Array.isArray(r)?r[0]:(r||0),w/2,h/2);this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath()};
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+let storeOK=LS.set("ter:t","1"),curId=null,SCHOOL=(LS.get("ter:school","SM")||"SM").replace(/^BMHS$/,"SM").slice(0,24),logoURL=LS.get("ter:logo",""),logoImg=null,logoReady=Promise.resolve(false),hist=[];
+try{hist=JSON.parse(LS.get("ter:history","[]")).filter(h=>h&&Array.isArray(h.marks)&&h.marks.length===7&&h.marks.every(m=>typeof m==="number"&&m>=0&&m<=90)).map(h=>{const w=h.marks.reduce((a,b)=>a+b,0),tot=w+70;return{id:String(h.id||Math.random().toString(36).slice(2)).slice(0,30),ts:+h.ts||Date.now(),name:String(h.name||"").slice(0,60),roll:String(h.roll||"").slice(0,20),sec:String(h.sec||"").slice(0,20),exam:String(h.exam||"TEST EXAMINATION").slice(0,28),marks:h.marks,tot,pct:tot/7,g:gr(tot/7),pass:h.marks.every(m=>m>=30)}})}catch(e){hist=[]}
+const initials=()=>SCHOOL.length<=5?SCHOOL.toUpperCase():SCHOOL.split(/\s+/).filter(Boolean).map(w=>w[0]).join("").slice(0,4).toUpperCase();
+function loadLogo(){logoImg=null;logoReady=Promise.resolve(false);if(/^data:image\//.test(logoURL)){const im=new Image();logoReady=new Promise(r=>{im.onload=()=>r(true);im.onerror=()=>r(false)});im.src=logoURL;logoImg=im}}
+function applyBrand(){
+  const ok=/^data:image\//.test(logoURL);
+  [$("hl"),$("lp")].forEach(el=>{el.textContent="";if(ok){const i=document.createElement("img");i.src=logoURL;i.alt=el.id==="hl"?"School logo":"";el.appendChild(i)}else el.textContent=initials()});
+  $("sn").value=SCHOOL;$("lr").disabled=!ok;
+  if(last)drawPrev(last);
+}
+function persist(){if(!LS.set("ter:history",JSON.stringify(hist)))storeOK=false;updateStatus()}
+function updateStatus(){$("hs").textContent=storeOK?`${hist.length} result${hist.length===1?"":"s"} saved on this device.`:"Saving isn’t available in this view, so results are kept only until you close the page."}
+function saveRec(R){
+  const old=hist.find(h=>h.id===curId),same=old&&old.name===R.name&&old.roll===R.roll&&old.sec===R.sec,id=same?curId:("r"+Date.now().toString(36)+Math.random().toString(36).slice(2,6)),i=hist.findIndex(h=>h.id===id);
+  const rec={id,ts:i>=0?hist[i].ts:Date.now(),name:R.name,roll:R.roll,sec:R.sec,exam:R.exam,marks:R.marks.slice(),tot:R.tot,pct:R.pct,g:R.g,pass:R.pass};
+  if(i>=0)hist[i]=rec;else hist.unshift(rec);
+  curId=id;persist();renderHist();
+}
+function updateEditUI(){const on=!!curId,h=hist.find(x=>x.id===curId);$("go").textContent=on?"Update Result":"Generate Result";$("eb").hidden=!on;if(on)$("eb").textContent="Editing a saved result"+(h?" for "+h.name:"")+". Changes update it. Use Reset to start a new one."}
+function fillForm(h){$("nm").value=h.name;$("rl").value=h.roll;$("sc").value=h.sec;$("ex").value=h.exam==="TEST EXAMINATION"?"":h.exam;S.forEach((_,i)=>{$("m"+i).value=h.marks[i];$("m"+i).classList.remove("err")});document.querySelectorAll("#fm .err").forEach(e=>e.classList.remove("err"))}
+function renderHist(){
+  const q=($("hq").value||"").trim().toLowerCase(),list=hist.filter(h=>!q||(h.name+" "+h.roll+" "+h.sec).toLowerCase().includes(q));
+  $("hn").textContent=hist.length?`${hist.length} saved result${hist.length>1?"s":""}${q?` · ${list.length} match${list.length===1?"":"es"}`:""}`:"";
+  $("hlist").innerHTML=list.length?list.map(h=>{const d=new Date(h.ts).toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"}),n=esc(h.name),id=esc(h.id);
+    return `<div class="hi"><div class="hb"><b>${n}</b><span>Roll ${esc(h.roll)} · Section ${esc(h.sec)} · ${esc(h.exam)} · ${d}</span></div><div class="hs"><b>${f1(h.tot)}/700</b><span>${h.pct.toFixed(1)}% · <i class="gp">${h.g}</i></span></div><div class="ha"><button class="b" data-a="v" data-id="${id}" aria-label="View result for ${n}">View</button><button class="b" data-a="e" data-id="${id}" aria-label="Edit marks for ${n}">Edit marks</button><button class="b" data-a="d" data-id="${id}" aria-label="Delete result for ${n}">Delete</button></div></div>`}).join(""):`<p class="cap" style="text-align:left">${hist.length?"No results match your search.":"No saved results yet. Generate a result and it is saved here automatically."}</p>`;
+  updateStatus();
+}
+function confirmBox(t,m,ok){return new Promise(res=>{const md=$("mdl"),prev=document.activeElement;$("mt").textContent=t;$("mm").textContent=m;$("mo").textContent=ok||"Confirm";md.hidden=false;$("mc").focus();
+  const kd=e=>{if(e.key==="Escape"){e.preventDefault();done(false)}else if(e.key==="Tab"){e.preventDefault();const f=[$("mc"),$("mo")],i=f.indexOf(document.activeElement);f[(i+(e.shiftKey?-1:1)+2)%2].focus()}};
+  const done=v=>{md.hidden=true;md.removeEventListener("keydown",kd);md.onclick=null;$("mo").onclick=$("mc").onclick=null;if(prev&&prev.focus)prev.focus();res(v)};
+  md.addEventListener("keydown",kd);md.onclick=e=>{if(e.target===md)done(false)};$("mo").onclick=()=>done(true);$("mc").onclick=()=>done(false)})}
+async function askReset(){const dirty=last||[...document.querySelectorAll("#fm input")].some(i=>i.value);if(dirty&&!(await confirmBox("Start a new result?","This clears the form and the current result. Results already saved in your history are kept.","Yes, reset")))return;reset()}
+async function clearHist(){if(!hist.length){toast("History is already empty");return}if(await confirmBox("Delete all saved results?",`This permanently removes ${hist.length} saved result${hist.length>1?"s":""} from this device. Export a CSV first if you need a copy.`,"Delete all")){hist=[];curId=null;persist();renderHist();updateEditUI();toast("History cleared")}}
+function csvCell(v){let t=String(v==null?"":v);if(/^[=+\-@\t\r]/.test(t))t="'"+t;return /[",\n\r]/.test(t)?'"'+t.replace(/"/g,'""')+'"':t}
+function exportCSV(){
+  if(!hist.length){toast("No saved results to export");return}
+  const head=["Name","Roll","Section","Examination","Date",...S,"Written (630)","Internal","Total (700)","Percentage","Grade","Result"];
+  const rows=hist.map(h=>{const w=h.marks.reduce((a,b)=>a+b,0),t=w+70;return[h.name,h.roll,h.sec,h.exam,new Date(h.ts).toLocaleString("en-GB"),...h.marks,w,70,t,(t/7).toFixed(2),gr(t/7),h.marks.every(m=>m>=30)?"PASS":"FAIL"]});
+  const csv="\ufeff"+[head,...rows].map(r=>r.map(csvCell).join(",")).join("\r\n");
+  save(new Blob([csv],{type:"text/csv;charset=utf-8"}),"csv","Test_Examination_Results.csv");
+}
+function a11y(R){
+  const L=R.subs.map(s=>s.n+" "+f1(s.m)).join(", "),set=(q,t)=>document.querySelectorAll(q).forEach(e=>{e.setAttribute("role","img");e.setAttribute("aria-label",t)});
+  set("#ch svg","Column chart of marks out of 90: "+L);set("#lcw svg","Line graph of marks out of 90: "+L);
+  set("#pie svg","Pie chart of share of written marks: "+R.subs.map(s=>s.n+" "+(R.w?(s.m/R.w*100).toFixed(1):"0")+" percent").join(", "));
+  set("#pie2 svg","Pie chart of the 700 total: written "+f1(R.w)+", internal 70, marks lost "+f1(630-R.w));set("#rad svg","Seven-sided radar chart of marks out of 90: "+L);
+  $("live").textContent=`Result ready for ${R.name}: ${f1(R.tot)} out of 700, ${R.pct.toFixed(1)} percent, grade ${R.g}, ${R.pass?"pass":"fail"}.`;
+}
+/* events */
+$("hq").oninput=renderHist;
+$("hlist").onclick=async e=>{const b=e.target.closest("[data-a]");if(!b)return;const h=hist.find(x=>x.id===b.dataset.id);if(!h)return;
+  if(b.dataset.a==="v"){fillForm(h);curId=h.id;updateEditUI();last=calc({name:h.name,roll:h.roll,sec:h.sec,exam:h.exam,marks:h.marks.slice()});show(last)}
+  else if(b.dataset.a==="e"){fillForm(h);curId=h.id;last=null;$("res").style.display="none";lock();updateEditUI();go("in");toast("Editing "+h.name);setTimeout(()=>$("m0").focus(),350)}
+  else if(await confirmBox("Delete this result?",`The saved result for ${h.name} will be removed from this device.`,"Delete")){hist=hist.filter(x=>x.id!==h.id);if(curId===h.id){curId=null;updateEditUI()}persist();renderHist();toast("Result deleted")}};
+$("em").onclick=()=>{go("in");setTimeout(()=>$("m0").focus(),350)};
+$("ex1").onclick=$("ex2").onclick=exportCSV;$("hc").onclick=$("hc2").onclick=clearHist;
+$("sn").oninput=()=>{SCHOOL=$("sn").value.trim().slice(0,24)||"SM";LS.set("ter:school",SCHOOL);document.querySelectorAll(".lp:not(:has(img)),#hl:not(:has(img))").forEach(el=>el.textContent=initials());clearTimeout(applyBrand.t);applyBrand.t=setTimeout(()=>{if(last)drawPrev(last)},400)};
+$("lf").onchange=e=>{const f=e.target.files[0];e.target.value="";if(!f)return;if(!/^image\//.test(f.type)||f.size>8e6){toast("Choose an image under 8 MB");return}
+  const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement("canvas");c.width=c.height=256;const x=c.getContext("2d"),m=Math.min(im.width,im.height);x.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,256,256);logoURL=c.toDataURL("image/png");if(!LS.set("ter:logo",logoURL))toast("Couldn’t save the logo, but it will be used for now");else toast("Logo updated");loadLogo();applyBrand()};im.onerror=()=>toast("That image couldn’t be read");im.src=rd.result};rd.readAsDataURL(f)};
+$("lr").onclick=async()=>{if(await confirmBox("Remove the school logo?","The result card will go back to showing the school’s initials.","Remove")){logoURL="";LS.del("ter:logo");loadLogo();applyBrand()}};
+/* tabs: roving focus, ids, shortcuts */
+document.querySelectorAll(".tab").forEach(b=>{b.id="tab-"+b.dataset.t;b.setAttribute("aria-controls","tp-"+b.dataset.t);const on=b.classList.contains("on");b.tabIndex=on?0:-1;b.setAttribute("aria-selected",on)});
+document.querySelectorAll(".tp").forEach(p=>{p.id="tp-"+p.dataset.t;p.setAttribute("role","tabpanel");p.tabIndex=-1;p.setAttribute("aria-labelledby","tab-"+p.dataset.t)});
+$("tabs").addEventListener("keydown",e=>{const t=[...document.querySelectorAll(".tab")],i=t.indexOf(document.activeElement);if(i<0)return;let n=null;if(e.key==="ArrowRight")n=(i+1)%t.length;else if(e.key==="ArrowLeft")n=(i-1+t.length)%t.length;else if(e.key==="Home")n=0;else if(e.key==="End")n=t.length-1;if(n!==null){e.preventDefault();t[n].tabIndex=0;t[n].focus();t[n].scrollIntoView({block:"nearest",inline:"nearest"})}});
+document.addEventListener("keydown",e=>{const m=/^Digit([1-8])$/.exec(e.code||"");if(e.altKey&&m){e.preventDefault();const t=[...document.querySelectorAll(".tab")][+m[1]-1];if(t)go(t.dataset.t)}else if((e.ctrlKey||e.metaKey)&&e.key==="Enter"){e.preventDefault();$("go").click()}});
+[["nm","e_nm"],["rl","e_rl"],["sc","e_sc"],...S.map((_,i)=>["m"+i,"e"+i])].forEach(([a,b])=>{$(a).setAttribute("aria-describedby",b);$(b).setAttribute("role","alert")});$("ce").setAttribute("role","alert");
+/* offline */
+function regSW(){const el=$("offs");try{if(!("serviceWorker" in navigator)||!/^https?:$/.test(location.protocol)){el.textContent="Offline install isn’t supported in this view. Host index.html with sw.js to enable it.";return}
+  navigator.serviceWorker.register("sw.js").then(()=>{el.textContent="Offline mode is on. After one online visit the app opens without internet."}).catch(()=>{el.textContent="Offline install isn’t available in this preview. Host index.html together with sw.js to enable it."})}catch(e){el.textContent="Offline install isn’t available here."}}
+addEventListener("load",regSW);addEventListener("offline",()=>toast("You’re offline. Calculations still work."));addEventListener("online",()=>toast("Back online"));
+loadLogo();applyBrand();renderHist();updateEditUI();
+</script>
+</body>
+</html>
